@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>柳州 ⇄ 北京（2027春节）机票与空铁直营比价看板</title>
+  <meta name="description" content="2027年2月7-8日去、2月12-13日回｜纯航司官方直营0捆绑、含20kg托运与12306高铁接驳全包比价，支持自由混搭实时算总价。" />
+  <meta property="og:title" content="柳州 ⇄ 北京 · 2027春节机票与空铁比价看板" />
+  <meta property="og:description" content="纯航司官方直营全包比价（含20kg托运+税+高铁），支持自由选去返程实时算总价！" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --sub: #475569;
+      --muted: #64748b;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .phone-frame {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+    /* Poster header */
+    .hero {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.24);
+      margin-bottom: 14px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.85);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc;
+    }
+
+    /* Section */
+    .sec {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .sec-title h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sec-title span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Toggle bar (hidden in poster mode) */
+    .mode-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #e8eef7;
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+    }
+    body.poster-mode .interactive-only { display: none !important; }
+
+    /* Winner cards */
+    .plan-card {
+      border-radius: 13px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--border);
+      position: relative;
+      background: #fff;
+    }
+    .plan-card:last-child { margin-bottom: 0; }
+    .plan-card.p-top {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border-color: #93c5fd;
+    }
+    .plan-card.p-green {
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #6ee7b7;
+    }
+    .plan-card.p-gray {
+      background: #f8fafc;
+      border-style: dashed;
+    }
+    .plan-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .b-blue { background: var(--blue-bg); color: var(--blue); }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-purple { background: var(--purple-bg); color: var(--purple); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-gray { background: #e2e8f0; color: #334155; }
+    .plan-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .plan-price .big {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-price .sub {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .plan-name {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 2px 0 5px;
+      color: var(--text);
+    }
+    .leg-line {
+      font-size: 12px;
+      color: #334155;
+      margin: 3px 0;
+      padding-left: 18px;
+      text-indent: -18px;
+    }
+    .plan-foot {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--sub);
+      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .save-pill {
+      color: var(--green);
+      background: #d1fae5;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    /* Compact flight rows */
+    .dir-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 8px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dir-label.ret { color: var(--green); margin-top: 12px; }
+    .frow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid #edf2f7;
+      margin-bottom: 6px;
+    }
+    .frow.star {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .frow:last-child { margin-bottom: 0; }
+    .frow-left { flex: 1; min-width: 0; }
+    .frow-top {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .frow-sub {
+      font-size: 11.2px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .frow-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .frow-bare {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+    }
+    .frow.star .frow-bare { color: var(--green); }
+    .frow-full {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Traps */
+    .trap-item {
+      background: var(--red-bg);
+      border-left: 3.5px solid #ef4444;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      color: #7f1d1d;
+    }
+    .trap-item:last-child { margin-bottom: 0; }
+    .trap-item strong { color: #991b1b; }
+
+    /* Timeline */
+    .tl-row {
+      display: flex;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 12px;
+    }
+    .tl-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .tl-date {
+      min-width: 82px;
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 11.8px;
+    }
+    .tl-txt { flex: 1; color: #334155; }
+
+    /* Interactive custom combo box */
+    .calc-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .calc-box label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sub);
+      margin: 6px 0 4px;
+    }
+    .calc-box select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .calc-out {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .calc-out .val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .foot-meta {
+      text-align: center;
+      font-size: 10.8px;
+      color: var(--muted);
+      padding: 4px 8px 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-kicker">✅ 纯航司官方直营口径 · 0捆绑 · 2026-12-29 实测</div>
+      <h1>柳州 ⇄ 北京 · 2027 春节比价卡</h1>
+      <p class="hero-sub">去程 2月7–8日（初二/初三）｜ 返程 2月12–13日（初七/初八高峰）</p>
+      <div class="chips">
+        <span class="chip">✈️ 首都 ≤21:30 / 大兴 ≤20:30</span>
+        <span class="chip">🧳 必含 20kg 免费托运</span>
+        <span class="chip">⛽ 含机建燃油 ¥200/段</span>
+        <span class="chip">🚄 含12306二等座+接驳</span>
+      </div>
+    </div>
+
+    <!-- Interactive taxi/bus toggle (hidden in poster mode) -->
+    <div class="mode-bar interactive-only" id="localToggle">
+      <button class="mode-btn active" data-mode="taxi">🚕 机场打车舒适口径</button>
+      <button class="mode-btn" data-mode="bus">🚌 机场大巴省钱口径</button>
+    </div>
+
+    <!-- Top Plans -->
+    <div class="sec">
+      <div class="sec-title">
+        <h2>🏆 往返全包直接抄作业（纯直营）</h2>
+        <span id="modeHint">含税+行李+高铁+接驳</span>
+      </div>
+
+      <div class="plan-card p-top">
+        <div class="plan-head">
+          <div>
+            <span class="badge b-blue">🥇 02-07去 + 02-12回 · 性价比第1</span>
+            <div class="plan-name">桂林空铁去 + 柳州直飞回</div>
+          </div>
+          <div class="plan-price">
+            <span class="big" data-taxi="¥1,938" data-bus="¥1,863">¥1,938</span>
+            <span class="sub" data-taxi="大巴省至 ¥1,863" data-bus="打车约 ¥1,938">大巴省至 ¥1,863</span>
+          </div>
+        </div>
+        <div class="leg-line">🛫 <strong>02-07 去</strong>：动车 G2066 柳州→桂林(¥48) + <strong>国航 CA1940</strong>(12:50→15:50 首都T3) 或 <strong>CA8390</strong>(16:10→19:15 大兴)，直营同价 <strong>¥600</strong></div>
+        <div class="leg-line">🛬 <strong>02-12 回</strong>：<strong>国航 CA1951 直飞柳州</strong>(08:40 首都T2→12:00 白莲T2)，直营 <strong>¥780</strong>（0换乘中午到家！）</div>
+        <div class="plan-foot">
+          <span>⏱ 往返 11h20m</span>
+          <span class="save-pill">比高铁便宜且快 6.5h</span>
+        </div>
+      </div>
+
+      <div class="plan-card p-green">
+        <div class="plan-head">
+          <div>
+            <span class="badge b-green">🥈 02-07去 + 02-13(初八)回 · 不早起神选</span>
+            <div class="plan-name">桂林空铁去 + 大兴飞桂林空铁回</div>
+          </div>
+          <div class="plan-price">
+            <span class="big" data-taxi="¥1,856" data-bus="¥1,736">¥1,856</span>
+            <span class="sub" data-taxi="大巴省至 ¥1,736" data-bus="打车约 ¥1,856">大巴省至 ¥1,736</span>
+          </div>
+        </div>
+        <div class="leg-line">🛫 <strong>02-07 去</strong>：桂林 <strong>国航 CA1940</strong>(首都) 或 <strong>CA8390</strong>(大兴)，直营 <strong>¥600</strong></div>
+        <div class="leg-line">🛬 <strong>02-13 回</strong>：<strong>国航 CA8389</strong>(<strong>12:00 大兴→15:00 桂林</strong>，直营 <strong>¥600</strong>) + 动车回柳州(¥48)</div>
+        <div class="plan-foot">
+          <span>⏱ 往返 12h50m · 睡到自然醒</span>
+          <span class="save-pill">比初八直飞省 ¥642</span>
+        </div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-head">
+          <div>
+            <span class="badge b-amber">🥉 02-08(初三)去 + 02-12回 · 初三首选</span>
+            <div class="plan-name">南宁吴圩空铁去 + 柳州直飞回</div>
+          </div>
+          <div class="plan-price">
+            <span class="big" data-taxi="¥2,175" data-bus="¥2,123">¥2,175</span>
+            <span class="sub" data-taxi="直通早车省至 ¥2,123" data-bus="午间换乘 ¥2,160">直通早车省至 ¥2,123</span>
+          </div>
+        </div>
+        <div class="leg-line">🛫 <strong>02-08 去</strong>：动车直通吴圩机场站(¥78–¥115，0打车) + <strong>国航 CA1312/1936</strong>(首都T3，直营 <strong>¥850</strong>)</div>
+        <div class="leg-line">🛬 <strong>02-12 回</strong>：<strong>国航 CA1951 直飞柳州</strong>(08:40→12:00)，直营 <strong>¥780</strong></div>
+        <div class="plan-foot">
+          <span>⏱ 往返 12h25m</span>
+          <span class="save-pill">02-08 比走桂林省 ¥363+</span>
+        </div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-head">
+          <div>
+            <span class="badge b-purple">🚀 02-07去 + 02-12回 · 极致省心</span>
+            <div class="plan-name">柳州白莲直飞往返（0 换乘）</div>
+          </div>
+          <div class="plan-price">
+            <span class="big" data-taxi="¥2,370" data-bus="¥2,340">¥2,370</span>
+            <span class="sub" data-taxi="大巴 ¥2,340" data-bus="打车 ¥2,370">大巴 ¥2,340</span>
+          </div>
+        </div>
+        <div class="leg-line">✈️ <strong>02-07 CA1952</strong>(12:45→15:50 直营 ¥1,130) + <strong>02-12 CA1951</strong>(08:40→12:00 直营 ¥780)</div>
+        <div class="plan-foot">
+          <span>⏱ 往返仅 9h15m · 不坐高铁</span>
+          <span style="color:#6d28d9;">比 #1 贵 ¥432 换 0 折腾</span>
+        </div>
+      </div>
+
+      <div class="plan-card p-gray">
+        <div class="plan-head">
+          <div>
+            <span class="badge b-gray">🚄 基准对照：全程直达复兴号高铁</span>
+            <div class="plan-name">柳州 ⇄ 北京丰台（G6 + G5 二等座）</div>
+          </div>
+          <div class="plan-price">
+            <span class="big">¥1,993</span>
+            <span class="sub">12306 固定价</span>
+          </div>
+        </div>
+        <div class="leg-line">去 G6(11:44→20:48，9h04m ¥996.5) ｜ 回 G5(11:07→20:03，8h56m ¥996.5)</div>
+        <div class="plan-foot">
+          <span>⏱ 往返 18h00m</span>
+          <span style="color:var(--red);">比 #1/#2 贵且慢，初七/八难抢</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Combo Picker (hidden in poster mode) -->
+    <div class="sec interactive-only">
+      <div class="sec-title">
+        <h2>🎛️ 自由混搭算总价（直营全包）</h2>
+        <span>点选去返程实时重算</span>
+      </div>
+      <div class="calc-box">
+        <label for="mOut">去程选择（2月7日 / 8日）</label>
+        <select id="mOut">
+          <option value="0">[02-07] 桂林→首都 CA1940 (12:50→15:50) 直营¥600</option>
+          <option value="1">[02-07] 桂林→大兴 CA8390 (16:10→19:15) 直营¥600</option>
+          <option value="2">[02-07] 南宁→首都 CA1312/1936 直营¥850</option>
+          <option value="3">[02-07] 柳州直飞首都 CA1952 (12:45→15:50) 直营¥1,130</option>
+          <option value="4">[02-08] 南宁→首都 CA1312/1936 直营¥850</option>
+          <option value="5">[02-08] 桂林→首都 CA1940 (13:05→16:00) 直营¥1,200</option>
+          <option value="6">[02-08] 柳州直飞首都 CA1952 直营¥1,340</option>
+          <option value="7">[02-07/08] 全程高铁 G6 柳州→丰台 ¥996.5</option>
+        </select>
+        <label for="mRet">返程选择（2月12日 / 13日）</label>
+        <select id="mRet">
+          <option value="0">[02-12] 首都→柳州直飞 CA1951 (08:40→12:00) 直营¥780</option>
+          <option value="1">[02-12] 首都→桂林 CA1939 (09:15→12:20) 直营¥600</option>
+          <option value="2">[02-12] 大兴→桂林 CA8389 (11:40→15:00) 直营¥700</option>
+          <option value="3">[02-12/13] 首都→南宁 ZH9168 (13:30→17:05) 直营¥990</option>
+          <option value="4">[02-13] 大兴→桂林 CA8389 (12:00→15:00!) 直营¥600</option>
+          <option value="5">[02-13] 首都→桂林 CA1939 (08:50→11:55) 直营¥700</option>
+          <option value="6">[02-13] 首都→柳州直飞 CA1951 直营¥1,340</option>
+          <option value="7">[02-12/13] 全程高铁 G5 丰台→柳州 ¥996.5</option>
+        </select>
+        <div class="calc-out">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--sub);">当前自由混搭全包价</div>
+            <div id="mCalcSub" style="font-size:11px;color:var(--muted);">含税+20kg行李+高铁+接驳</div>
+          </div>
+          <div class="val" id="mCalcVal">¥1,938</div>
+        </div>
+        <button id="copyPickBtn" type="button" style="margin-top:9px;width:100%;padding:9px 12px;border:none;border-radius:9px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">📋 复制我选的这套方案（直接发微信讨论）</button>
+      </div>
+    </div>
+
+    <!-- Single-leg official direct price sheet -->
+    <div class="sec">
+      <div class="sec-title">
+        <h2>✈️ 单程航司官方直营价速查</h2>
+        <span>均含 20kg 免费托运</span>
+      </div>
+
+      <div class="dir-label">🛫 去程（02-07 初二 / 02-08 初三）</div>
+      <div class="frow star">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-green">02-07</span> 桂林→首都T3 · 国航 CA1940</div>
+          <div class="frow-sub">12:50→15:50 ｜ 搭 G2066(09:15→10:12 桂林 ¥48) · 剩6张</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥600</div>
+          <div class="frow-full">全包 ¥868–928</div>
+        </div>
+      </div>
+      <div class="frow star">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-green">02-07</span> 桂林→大兴 · 国航 CA8390</div>
+          <div class="frow-sub">16:10→19:15(≤20:30) ｜ 午饭后柳州动车去桂林不早起</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥600</div>
+          <div class="frow-full">全包 ¥868–928</div>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-blue">02-07/08</span> 南宁→首都T3 · 国航 CA1312/1936</div>
+          <div class="frow-sub">13:10→16:30 / 17:15→20:45 ｜ 航站楼地下通高铁(02-08首选)</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥850</div>
+          <div class="frow-full">全包 ¥1,128–1,165</div>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-purple">02-07</span> 柳州→首都T2 · 国航 CA1952（直飞）</div>
+          <div class="frow-sub">12:45→15:50 ｜ 02-08 直营涨至 ¥1,340（仅剩2张）</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥1,130</div>
+          <div class="frow-full">全包 ¥1,345–1,360</div>
+        </div>
+      </div>
+
+      <div class="dir-label ret">🛬 返程（02-12 初七 / 02-13 初八 · 当天回柳州）</div>
+      <div class="frow star">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-green">02-12</span> 首都T2→柳州 · 国航 CA1951（直飞🔥）</div>
+          <div class="frow-sub">08:40→12:00 ｜ 淡季级神价！02-13 直营涨至 ¥1,340</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥780</div>
+          <div class="frow-full">全包 ¥995–1,010</div>
+        </div>
+      </div>
+      <div class="frow star">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-green">02-13</span> 大兴→桂林T2 · 国航 CA8389（不早起🔥）</div>
+          <div class="frow-sub">12:00→15:00 ｜ 接 17:02/18:23 高铁回柳州(¥48) · 02-12 为 ¥700</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥600</div>
+          <div class="frow-full">全包 ¥868–928</div>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-blue">02-12/13</span> 首都T3→桂林T2 · 国航 CA1939</div>
+          <div class="frow-sub">09:15→12:20(12日 ¥600) / 08:50→11:55(13日 ¥700)</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥600–700</div>
+          <div class="frow-full">全包 ¥868–1,028</div>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="frow-left">
+          <div class="frow-top"><span class="badge b-amber">02-12/13</span> 首都T3→南宁T2 · 深航 ZH9168</div>
+          <div class="frow-sub">13:30→17:05 ｜ 接 19:25 K8248 吴圩直通柳州动车(¥115)</div>
+        </div>
+        <div class="frow-right">
+          <div class="frow-bare">¥990</div>
+          <div class="frow-full">全包 ¥1,305</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pitfalls -->
+    <div class="sec">
+      <div class="sec-title">
+        <h2>⚠️ 4 大伪低价避坑提醒（实测排雷）</h2>
+        <span>别被裸价误导</span>
+      </div>
+      <div class="trap-item"><strong>1. 河北航大兴 ¥460 / ¥707 无托运</strong>：河北航官方规定 3 折(含)以下 <strong>0 免费托运行李</strong>，补买 20kg (+¥180–300) 反超含 20kg 的国航 ¥600！</div>
+      <div class="trap-item"><strong>2. 东航武汉通程大兴（¥855–¥989）</strong>：两段叠加 <strong>¥400 双段机建燃油</strong>，实付 ¥1,285–¥1,389，反比柳州直飞更贵且多耗时！</div>
+      <div class="trap-item"><strong>3. 柳州高铁→长沙飞北京</strong>：高铁要 4h + ¥250，加上磁悬浮与机票全包 ¥1,050–¥1,200，比桂林贵 ¥200+ 且返程末班高铁仅 17:05。</div>
+      <div class="trap-item"><strong>4. 去哪儿等低价多含捆绑</strong>：下单优先走 <strong>中国国航 App / 官网</strong> 或飞猪 <strong>[中国国际航空官方旗舰店]</strong>，同源直营零套路！</div>
+    </div>
+
+    <!-- Action timeline -->
+    <div class="sec">
+      <div class="sec-title">
+        <h2>🗓️ 订票时间表（照着买不踩空）</h2>
+        <span>12306 预售15天</span>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">今天 12/29<br><span class="badge b-red">立即锁票</span></div>
+        <div class="tl-txt">国航 App/旗舰店锁机票：<strong>02-07 CA1940/CA8390 (¥600，余票紧张)</strong> + <strong>02-12 CA1951 (¥780)</strong> 或 <strong>02-13 CA8389 (¥600)</strong>。</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">2027-01-24<br><span class="badge b-blue">周日放票</span></div>
+        <div class="tl-txt">12306 买 2月7日去程动车：柳州→桂林 <strong>G2066</strong>(09:15→10:12，¥48) 或午后车次配大兴 CA8390。</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">01-29 / 30<br><span class="badge b-amber">高峰放票</span></div>
+        <div class="tl-txt">选 02-12 柳州直飞则<strong>免抢返程火车票</strong>；选 02-13 桂林回则 1月30日买桂林→柳州傍晚动车(¥48)。</div>
+      </div>
+    </div>
+
+    <div class="foot-meta">
+      数据采自 2026-12-29 国航官方直营 / 飞猪航司旗舰店 / 12306 现行冬春图定运行图<br />
+      机票价格随余票实时波动，下单前请以航司官网/App结算页为准
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (location.search.indexOf("mode=poster") !== -1) {
+        document.body.classList.add("poster-mode");
+      }
+      var OUT = [
+        { taxi: 928, bus: 868, mins: 395 },
+        { taxi: 928, bus: 868, mins: 395 },
+        { taxi: 1165, bus: 1128, mins: 480 },
+        { taxi: 1360, bus: 1345, mins: 270 },
+        { taxi: 1165, bus: 1128, mins: 460 },
+        { taxi: 1528, bus: 1468, mins: 405 },
+        { taxi: 1570, bus: 1555, mins: 270 },
+        { taxi: 996.5, bus: 996.5, mins: 544 }
+      ];
+      var RET = [
+        { taxi: 1010, bus: 995, mins: 285 },
+        { taxi: 928, bus: 868, mins: 375 },
+        { taxi: 1028, bus: 968, mins: 395 },
+        { taxi: 1305, bus: 1305, mins: 466 },
+        { taxi: 928, bus: 868, mins: 375 },
+        { taxi: 1028, bus: 968, mins: 375 },
+        { taxi: 1570, bus: 1555, mins: 285 },
+        { taxi: 996.5, bus: 996.5, mins: 536 }
+      ];
+      var localMode = "taxi";
+
+      function updateCalc() {
+        var oi = parseInt(document.getElementById("mOut").value, 10) || 0;
+        var ri = parseInt(document.getElementById("mRet").value, 10) || 0;
+        var o = OUT[oi], r = RET[ri];
+        var tot = (localMode === "taxi" ? o.taxi : o.bus) + (localMode === "taxi" ? r.taxi : r.bus);
+        var mins = o.mins + r.mins;
+        var h = Math.floor(mins / 60), m = mins % 60;
+        document.getElementById("mCalcVal").textContent = "¥" + tot.toLocaleString("zh-CN");
+        document.getElementById("mCalcSub").textContent = "往返约 " + h + "h" + (m < 10 ? "0" : "") + m + "m · " + (localMode === "taxi" ? "打车口径" : "大巴/省钱口径");
+      }
+
+      var btns = document.querySelectorAll("#localToggle .mode-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
+          this.classList.add("active");
+          localMode = this.getAttribute("data-mode");
+          var els = document.querySelectorAll("[data-taxi][data-bus]");
+          for (var k = 0; k < els.length; k++) {
+            els[k].textContent = els[k].getAttribute("data-" + localMode);
+          }
+          updateCalc();
+        });
+      }
+      document.getElementById("mOut").addEventListener("change", updateCalc);
+      document.getElementById("mRet").addEventListener("change", updateCalc);
+      document.getElementById("copyPickBtn").addEventListener("click", function () {
+        var oSel = document.getElementById("mOut");
+        var rSel = document.getElementById("mRet");
+        var oTxt = oSel.options[oSel.selectedIndex].text;
+        var rTxt = rSel.options[rSel.selectedIndex].text;
+        var val = document.getElementById("mCalcVal").textContent;
+        var sub = document.getElementById("mCalcSub").textContent;
+        var msg = "我选的柳州⇄北京2027春节方案（纯航司直营全包）：\n🛫 去程：" + oTxt + "\n🛬 返程：" + rTxt + "\n💰 往返全包总价：" + val + "（" + sub + "）";
+        var btn = this;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            btn.textContent = "✅ 已复制！直接去微信粘贴发送";
+            setTimeout(function () { btn.textContent = "📋 复制我选的这套方案（直接发微信讨论）"; }, 2200);
+          }).catch(function () { window.prompt("请长按复制下方方案：", msg); });
+        } else {
+          window.prompt("请长按复制下方方案：", msg);
+        }
+      });
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
